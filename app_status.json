@@ -1,5 +1,12 @@
 [
   {
+    "name": "1.9.13+90",
+    "version": "1.9.13",
+    "build_number": 90,
+    "isReleased": true,
+    "downloadLink": "https://www.mediafire.com/file/fnik6zf5e1t255t/Hikari_Anime_1.9.13%252B90.apk/file"
+  },
+  {
     "name": "1.9.12+89",
     "version": "1.9.12",
     "build_number": 89,
