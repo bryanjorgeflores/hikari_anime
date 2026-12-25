@@ -8,24 +8,24 @@
   },
   "sources": {
     "latanime": {
-      "version": 3,
+      "version": 4,
       "enabled": true,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
           "url": "extensions/latanime/index.js",
-          "sha256": "a91f68dafc3f561d06ef1bab0e655b09dd292b7d2585ed53c8141b4bd080d7f8"
+          "sha256": "26ab5d06f20f81c3da0c5be1793b2bf85ea1593060005b449362f01530a06035"
         }
       }
     },
     "monoschinos": {
-      "version": 2,
+      "version": 3,
       "enabled": true,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
           "url": "extensions/monoschinos/index.js",
-          "sha256": "43882e88b9ab63f35752daee958780c258c1f1861cf767288fc13b6fa9413532"
+          "sha256": "daca2060b0278c2fb71017df3195e81c08e9437ab78416e344defff2e11748a8"
         }
       }
     }
