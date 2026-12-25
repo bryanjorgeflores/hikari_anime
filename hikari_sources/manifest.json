@@ -8,13 +8,13 @@
   },
   "sources": {
     "latanime": {
-      "version": 1,
+      "version": 2,
       "enabled": true,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
           "url": "extensions/latanime/index.js",
-          "sha256": "c982aeefea19d8f4d0252e11b03141ca7b9b070807622615b4f490ad58895faa"
+          "sha256": "a10ca24023c9301493a6e29aba972fc2bca88dc9aa71657f6cf7bd785589f6f1"
         }
       }
     },
