@@ -1,7 +1,7 @@
 /* Hikari extension: MonosChinos. Supports HTML + AJAX episode endpoint. */
 (function(g){
  const clean=s=>(s||'').replace(/\s+/g,' ').trim();
- const abs=(base,u)=>{if(!u)return base;if(/^https?:\/\//i.test(u))return u;if(u.startsWith('//'))return 'https:'+u;const m=(base||'').match(/^(https?:\/\/[^/]+)/i);const origin=m?m[1]:'';if(u.startsWith('/'))return origin+u;const clean=(base||'').replace(/[?#].*$/,'').replace(/\/$/,'');return clean.slice(0,clean.lastIndexOf('/')+1)+u;};
+ const abs=(base,u)=>{if(!u)return base;if(/^https?:\/\//i.test(u))return u;if(u.startsWith('//'))return 'https:'+u;const m=(base||'').match(/^(https?:\/\/[^/]+)/i);const origin=m?m[1]:'';if(u.startsWith('/'))return origin+u;const root=(base||'').replace(/[?#].*$/,'').replace(/\/+$/,'');return `${root}/${u}`;};
  const stripLang=s=>(s||'').replace(/-(?:sub-espanol|latino|castellano|espanol)/gi,'');
  async function request(url,base,opts={}){const r=await fetch(url,{method:opts.method||'GET',headers:{'Referer':base,'User-Agent':'Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36',...(opts.headers||{})},body:opts.body});if(!r.ok)throw new Error(`HTTP ${r.status} ${url}`);return r;}
  async function get(url,base){return (await request(url,base)).text();}

@@ -1,7 +1,7 @@
 /* Hikari extension: LatinAnime. Runtime contract: globalThis.HikariDOM + fetch. */
 (function(g){
  const clean=s=>(s||'').replace(/\s+/g,' ').trim();
- const abs=(base,u)=>{if(!u)return base;if(/^https?:\/\//i.test(u))return u;if(u.startsWith('//'))return 'https:'+u;const m=(base||'').match(/^(https?:\/\/[^/]+)/i);const origin=m?m[1]:'';if(u.startsWith('/'))return origin+u;const clean=(base||'').replace(/[?#].*$/,'').replace(/\/$/,'');return clean.slice(0,clean.lastIndexOf('/')+1)+u;};
+ const abs=(base,u)=>{if(!u)return base;if(/^https?:\/\//i.test(u))return u;if(u.startsWith('//'))return 'https:'+u;const m=(base||'').match(/^(https?:\/\/[^/]+)/i);const origin=m?m[1]:'';if(u.startsWith('/'))return origin+u;const root=(base||'').replace(/[?#].*$/,'').replace(/\/+$/,'');return `${root}/${u}`;};
  const episodeId=u=>(u||'').match(/ver\/([^/?#]+)\/?(?:[?#].*)?$/)?.[1]||null;
  const removeNumber=s=>(s||'').replace(/-(?:episodio|ep|capitulo|cap)?-?\d+$/i,'');
  const b64=s=>{try{return decodeURIComponent(escape(atob(s||'')))}catch(_){return atob(s||'')}};
