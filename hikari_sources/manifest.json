@@ -1,0 +1,33 @@
+{
+  "engineVersion": 1,
+  "sdk": {
+    "hikari_dom.js": {
+      "url": "sdk/hikari_dom.js",
+      "sha256": "e7f6f3dc9433f57c9e18da8c2d83893d38bc9737c4c367d09de8a289be5d3462"
+    }
+  },
+  "sources": {
+    "latanime": {
+      "version": 1,
+      "enabled": true,
+      "minEngineVersion": 1,
+      "files": {
+        "index.js": {
+          "url": "extensions/latanime/index.js",
+          "sha256": "c982aeefea19d8f4d0252e11b03141ca7b9b070807622615b4f490ad58895faa"
+        }
+      }
+    },
+    "monoschinos": {
+      "version": 1,
+      "enabled": true,
+      "minEngineVersion": 1,
+      "files": {
+        "index.js": {
+          "url": "extensions/monoschinos/index.js",
+          "sha256": "988674c73b2e09d39115b1993e9c9328bbc018a6c08f3e9383bf803ef1caced9"
+        }
+      }
+    }
+  }
+}
