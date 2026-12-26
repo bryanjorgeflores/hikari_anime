@@ -31,7 +31,7 @@
     },
     "flv": {
       "version": 5,
-      "enabled": true,
+      "enabled": false,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
