@@ -30,19 +30,19 @@
       }
     },
     "flv": {
-      "version": 3,
+      "version": 4,
       "enabled": true,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
           "url": "extensions/flv/index.js",
-          "sha256": "247d3795d79d7c48247ef43cbbd973c8804c01336c4b036fac1ccd9aff012224"
+          "sha256": "c0c1d5415113c4d225bd7d7041bf7ecabf9e14cab527029bc806e506efd5942d"
         }
       }
     },
     "yt": {
       "version": 1,
-      "enabled": true,
+      "enabled": false,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
@@ -53,7 +53,7 @@
     },
     "av1": {
       "version": 1,
-      "enabled": true,
+      "enabled": false,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
@@ -64,7 +64,7 @@
     },
     "hi": {
       "version": 1,
-      "enabled": true,
+      "enabled": false,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
@@ -75,7 +75,7 @@
     },
     "ninja": {
       "version": 1,
-      "enabled": true,
+      "enabled": false,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
@@ -86,7 +86,7 @@
     },
     "tio": {
       "version": 1,
-      "enabled": true,
+      "enabled": false,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
@@ -97,7 +97,7 @@
     },
     "henaojara": {
       "version": 1,
-      "enabled": true,
+      "enabled": false,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
@@ -108,7 +108,7 @@
     },
     "fenix": {
       "version": 1,
-      "enabled": true,
+      "enabled": false,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
@@ -119,7 +119,7 @@
     },
     "hla": {
       "version": 1,
-      "enabled": true,
+      "enabled": false,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
@@ -130,7 +130,7 @@
     },
     "htio": {
       "version": 1,
-      "enabled": true,
+      "enabled": false,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
@@ -141,7 +141,7 @@
     },
     "hhaven": {
       "version": 1,
-      "enabled": true,
+      "enabled": false,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
@@ -152,7 +152,7 @@
     },
     "hanime": {
       "version": 1,
-      "enabled": true,
+      "enabled": false,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
@@ -163,7 +163,7 @@
     },
     "donghua": {
       "version": 1,
-      "enabled": true,
+      "enabled": false,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
@@ -174,7 +174,7 @@
     },
     "anikoto": {
       "version": 1,
-      "enabled": true,
+      "enabled": false,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
