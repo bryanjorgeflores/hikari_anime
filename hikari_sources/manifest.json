@@ -3,7 +3,7 @@
   "sdk": {
     "hikari_dom.js": {
       "url": "sdk/hikari_dom.js",
-      "sha256": "e7f6f3dc9433f57c9e18da8c2d83893d38bc9737c4c367d09de8a289be5d3462"
+      "sha256": "8cf238aa9f4fea6bcb59d0c76407ddb78579234d014cd16a8f8c8d16888cfc3c"
     }
   },
   "sources": {
@@ -19,167 +19,167 @@
       }
     },
     "monoschinos": {
-      "version": 5,
-      "enabled": true,
-      "minEngineVersion": 1,
-      "files": {
-        "index.js": {
-          "url": "extensions/monoschinos/index.js",
-          "sha256": "cd2a46cbb4fcbfcf8b6e01cee9e452a920aba95af310cac09cee0e16bd832c4e"
-        }
-      }
-    },
-    "flv": {
       "version": 6,
       "enabled": true,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
+          "url": "extensions/monoschinos/index.js",
+          "sha256": "da324a273619c7cba064f99cf9bf97b73fdf735268cc56af58566612984961a3"
+        }
+      }
+    },
+    "flv": {
+      "version": 7,
+      "enabled": true,
+      "minEngineVersion": 1,
+      "files": {
+        "index.js": {
           "url": "extensions/flv/index.js",
-          "sha256": "a4df3f8dcfd0b9670d2c47dac01a2e4168a4d3bfd5866e3ad88a8bc1db6ccf5a"
+          "sha256": "af31edcd2b8aa8563400128d80736cd237677657f5296457f75013f0de0bbd96"
         }
       }
     },
     "yt": {
-      "version": 1,
-      "enabled": false,
+      "version": 2,
+      "enabled": true,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
           "url": "extensions/yt/index.js",
-          "sha256": "7e8e26453356f1d04663481546a42eb419dce64206d6aec80ff6cac4dfe06513"
+          "sha256": "5c154bad45425bad75f1951030ca505a63c550e17006f4ffd6e630d0235bdc18"
         }
       }
     },
     "av1": {
-      "version": 1,
+      "version": 2,
       "enabled": false,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
           "url": "extensions/av1/index.js",
-          "sha256": "10430c8e379b1236797acfc4d22acdb3f430bdb01c1ec19e9efae1e13ef75f32"
+          "sha256": "ff39e79bd7839574eeb96f31f20e5f02f55108c93e74a6665c1a0987119d5bb0"
         }
       }
     },
     "hi": {
-      "version": 1,
+      "version": 2,
       "enabled": false,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
           "url": "extensions/hi/index.js",
-          "sha256": "9b7430d96434b37cf3296df40e429de6f4149ed0b720fe6b2ea846aa704281f9"
+          "sha256": "ba526793d8e4c8722355916459b83065b9509e47ec054f4d156fe1fb7ec597a0"
         }
       }
     },
     "ninja": {
-      "version": 1,
+      "version": 2,
       "enabled": false,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
           "url": "extensions/ninja/index.js",
-          "sha256": "7e8ef77327031ac6bba9cbe88a2f57bf52af614724090d89be97520c9f62c368"
+          "sha256": "afd5fdd173557f32920d1f91d7e6ceae0b378e5d2036f32e7dec6dd2602b8820"
         }
       }
     },
     "tio": {
-      "version": 1,
-      "enabled": false,
+      "version": 2,
+      "enabled": true,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
           "url": "extensions/tio/index.js",
-          "sha256": "d7fe5bf633f5e6dea45920c49b25f7369fc8e083ecdd79aa259f7a19cb3f7fef"
+          "sha256": "4a797f8db921986f73f4c575f8bcd68e451ee50d098997a9377c339868f97bfe"
         }
       }
     },
     "henaojara": {
-      "version": 1,
+      "version": 2,
       "enabled": false,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
           "url": "extensions/henaojara/index.js",
-          "sha256": "6a5e7db95b0926fa8f5ce43c6a5edbd388a6f98a869d02a88c896ed1c1c977f5"
+          "sha256": "6c605f6eda848694bf9fecafa7461240cc8bb1dae6d8518d95fbaaeba18c9b6a"
         }
       }
     },
     "fenix": {
-      "version": 1,
+      "version": 2,
       "enabled": false,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
           "url": "extensions/fenix/index.js",
-          "sha256": "a3009438f160a7706806a6bf56a0ed97ff66cf3b0177052af257cfd5bc9e9eb9"
+          "sha256": "d28e91ab6e7c74b3a4f74ff80fc732d78c1778abfc7026e8a16bc6537e049bcc"
         }
       }
     },
     "hla": {
-      "version": 1,
+      "version": 2,
       "enabled": false,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
           "url": "extensions/hla/index.js",
-          "sha256": "b95b1ffbb6ba26afe5d6543990f4435779f6c71648e62703e1989657bdbdf3ea"
+          "sha256": "84de949121db0a0207484767b2fb26f6d104e797aa685cdcf2410dc565e1a279"
         }
       }
     },
     "htio": {
-      "version": 1,
-      "enabled": false,
+      "version": 2,
+      "enabled": true,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
           "url": "extensions/htio/index.js",
-          "sha256": "0ad9300abca309b888d19deef6a5393d908c6c55c2e4db99120596e84d15ec8e"
+          "sha256": "84cb6ba169ad780affef5bd69c073cfb641505c36223f1a47e5e089d96a3e817"
         }
       }
     },
     "hhaven": {
-      "version": 1,
+      "version": 2,
       "enabled": false,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
           "url": "extensions/hhaven/index.js",
-          "sha256": "8cd9e0156113246c4c7c7a808e6cbeedc1c63d3bdfe5c8e4236e9ba167157386"
+          "sha256": "0493811cbd6660aebd28d1e610eec6f54633ab9ffa9988787d6b621a18eca9bd"
         }
       }
     },
     "hanime": {
-      "version": 1,
+      "version": 2,
       "enabled": false,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
           "url": "extensions/hanime/index.js",
-          "sha256": "d88eabce443d963d237a628b4c82a0caa0507961fc4938379d81b4aee64af651"
+          "sha256": "784d83d5637acb2ed990380d961d4dd0483bf3b8be349384787555780acd06b1"
         }
       }
     },
     "donghua": {
-      "version": 1,
+      "version": 2,
       "enabled": false,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
           "url": "extensions/donghua/index.js",
-          "sha256": "c52fa39cc8efc1bca601b26e9e9b7614a2318865faa78dded82723cd4e7859b4"
+          "sha256": "12be7b8f676d0f09b01964635f15ca21b1f832267fc0993c9535301c46c7330c"
         }
       }
     },
     "anikoto": {
-      "version": 1,
+      "version": 2,
       "enabled": false,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
           "url": "extensions/anikoto/index.js",
-          "sha256": "6c1323430ac4d55efb7c12b98233cb7370f00b8c20390c560d7161a7a7b69792"
+          "sha256": "d6e589e865dc8b3b3dabd5a0558dcb208a0ebf6894a77c1819cbeada48ee1770"
         }
       }
     }
