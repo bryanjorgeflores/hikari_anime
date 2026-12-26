@@ -69,5 +69,26 @@
   return {id,title,poster,banner:poster,synopsis,rating:'',debut:'',type:'anime',airing:false,nextEpisode:null,relatedAnime:[],likes:'120',followers:'148',genres,episodes,groupedEpisodes:groups,sourceName:'animeMChinos'};
  }
  g.HikariSources=g.HikariSources||{};
- g.HikariSources.monoschinos={id:'animeMChinos',name:'MonosChinos',async search(q,page=1,baseUrl){return searchMap(await get(abs(baseUrl,`/buscar?q=${encodeURIComponent(q)}${page>1?'&page='+page:''}`),baseUrl));},async recent(baseUrl){g.__HIKARI_BASE_URL=baseUrl;return recentMap(await get(baseUrl,baseUrl));},async explore(baseUrl,path='emision'){return searchMap(await get(abs(baseUrl,path),baseUrl));},async details(id,baseUrl,url){return details(id,baseUrl,url);},async servers(episodeUrl,baseUrl){return serverMap(await get(abs(baseUrl,episodeUrl),baseUrl));}};
+ g.HikariSources.monoschinos={id:'animeMChinos',name:'MonosChinos',async search(q,page=1,baseUrl){return searchMap(await get(abs(baseUrl,`/buscar?q=${encodeURIComponent(q)}${page>1?'&page='+page:''}`),baseUrl));},async recent(baseUrl){g.__HIKARI_BASE_URL=baseUrl;return recentMap(await get(baseUrl,baseUrl));},async explore(baseUrl,path='emision'){return searchMap(await get(abs(baseUrl,path),baseUrl));},async details(id,baseUrl,url){return details(id,baseUrl,url);},async servers(episodeUrl,baseUrl){return serverMap(await get(abs(baseUrl,episodeUrl),baseUrl));},
+ mapRecentFromHtml(html,baseUrl){return recentMap(html,baseUrl);},
+ mapSearchFromHtml(html,baseUrl){return searchMap(html);},
+ mapExploreFromHtml(html,baseUrl){return searchMap(html);},
+ mapDetailsFromHtml(id,html,baseUrl,url){
+  const d=HikariDOM.parse(html);
+  const title=d.findAll('h1').find(x=>!(x.attributes.class||'').includes('sr-only'))?.text||null;
+  const imgs=d.findAll('img');
+  const matchingPoster=imgs.find(x=>(x.attr('data-src')||'').includes('assets/thumbs/imagen'));
+  const poster=matchingPoster?.attr('data-src')||imgs[0]?.attr('data-src')||imgs[0]?.attr('src')||null;
+  const synopsis=d.findAll('p').map(x=>x.text).find(x=>x.length>50)||null;
+  const genres=d.findAll('a[href*="genero"]').map(x=>x.text);
+  const animeSlug=id.split('anime/').pop();
+  const episodes=[];
+  for(const a of d.findAll('a.ko')){
+   let num=a.find('h2')?.text.trim().toLowerCase()||null;
+   if(num)num=num.replaceAll('capitulo ','').replaceAll('capítulo ','').replaceAll(' ','');
+   if(num)episodes.push({anime:title,episode:num,id:`${id}-episodio-${num}`,idOffNumber:animeSlug,imagePreview:poster,sourceName:'animeMChinos',url:domainAbs(baseUrl,a.attr('href'))});
+  }
+  const groups=[];for(let i=0;i<episodes.length;i+=50)groups.push(`${i+1} - ${Math.min(i+50,episodes.length)}`);
+  return {id,title,poster,banner:poster,synopsis,rating:'',debut:'',type:'anime',airing:false,nextEpisode:null,relatedAnime:[],likes:'120',followers:'148',genres,episodes,groupedEpisodes:groups,sourceName:'animeMChinos'};
+ }};
 })(globalThis);
