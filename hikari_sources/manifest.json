@@ -30,13 +30,13 @@
       }
     },
     "flv": {
-      "version": 1,
+      "version": 2,
       "enabled": true,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
           "url": "extensions/flv/index.js",
-          "sha256": "a95462a9ba236b28bab49184b954558159d2466e3227b3301865bb30c6198f3e"
+          "sha256": "bae06e14f898948a8616b720863431d8cc07e4fb31eaf313f2a0a9fc5a1433fc"
         }
       }
     },
