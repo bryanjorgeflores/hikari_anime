@@ -52,13 +52,13 @@
       }
     },
     "av1": {
-      "version": 2,
+      "version": 4,
       "enabled": true,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
           "url": "extensions/av1/index.js",
-          "sha256": "ff39e79bd7839574eeb96f31f20e5f02f55108c93e74a6665c1a0987119d5bb0"
+          "sha256": "7e05f5467ff43d807fd885f36438d946a32ae2229a5a5b2c73c8b7605e222098"
         }
       }
     },
@@ -173,13 +173,13 @@
       }
     },
     "anikoto": {
-      "version": 2,
+      "version": 3,
       "enabled": true,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
           "url": "extensions/anikoto/index.js",
-          "sha256": "d6e589e865dc8b3b3dabd5a0558dcb208a0ebf6894a77c1819cbeada48ee1770"
+          "sha256": "c490eaa3eb71a9c0191239759978d42db0ef987c6b8fbe2e90bc9c7a44059e42"
         }
       }
     }
