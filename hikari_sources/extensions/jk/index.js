@@ -12,7 +12,18 @@
  function firstNumber(html){const d=HikariDOM.parse(html);const last=d.find('#uep')?.attr('href');return Number.parseInt((last||'').match(/\/(\d+)\/?$/)?.[1]||'0',10)||0;}
  function detailsMap(html,animeId,baseUrl,url){const d=HikariDOM.parse(html),titleNode=d.find('.anime-title')||d.find('.anime__details__title')||d.find('.anime_info');const title=clean(titleNode?.find('h3')?.text||titleNode?.text)||'Título desconocido';const pic=d.find('.anime__details__pic')||d.find('.anime_pic');const poster=pic?.attr('data-setbg')||pic?.attr('src')||pic?.find('img')?.attr('src')||null;const sinopsis=d.find('.sinopsis')||d.find('[rel="sinopsis"]')||titleNode?.find('.scroll');const genres=d.find('.card-bod')?.findAll('li').filter(x=>/generos/i.test(x.text)).flatMap(x=>x.findAll('a').map(a=>a.text.trim())).filter(Boolean);const animeBase=hrefAnime(url||animeId,baseUrl)||hrefAnime(animeId,baseUrl)||baseUrl.replace(/\/+$/,'');const total=firstNumber(html);const episodes=[];for(let n=1;n<=total;n++){const ep=String(n),episodeUrl=`${animeBase}/${ep}/`;episodes.push({anime:title,episode:ep,id:episodeUrl,idOffNumber:animeId,imagePreview:poster,sourceName:'animeJk',url:episodeUrl});}
  const groups=[];if(total>0){const pages=Math.ceil(total/16);for(let i=0;i<pages;i++){const start=i*16+1,end=Math.min(start+15,total);groups.push(`${start} - ${end}`);} } return {id:animeId,title,poster,banner:poster,synopsis:clean(sinopsis?.text)||'Sinopsis no disponible',rating:'0',debut:d.find('.enemision')?.text||'',type:'',airing:false,nextEpisode:null,relatedAnime:[],likes:d.find('.anime__details__btn .vot')?.text||'0',followers:'1700',genres,episodes,groupedEpisodes:groups,sourceName:'animeJk'};}
- function b64(s){try{return decodeURIComponent(Array.from(atob(s).split('').map(c=>'%'+c.charCodeAt(0).toString(16).padStart(2,'0')).join('')));}catch(_){return s;}}
+ function b64(value){
+   const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+   const input=value.replace(/\s/g,'').replace(/-/g,'+').replace(/_/g,'/');
+   if(!/^[A-Za-z0-9+/]*={0,2}$/.test(input)||input.length%4===1)throw new Error('Invalid base64 server URL');
+   let bits=0,count=0,bytes='';
+   for(const char of input.replace(/=+$/,'')){
+     bits=(bits<<6)|alphabet.indexOf(char);
+     count+=6;
+     if(count>=8){count-=8;bytes+='%'+((bits>>count)&255).toString(16).padStart(2,'0');}
+   }
+   return decodeURIComponent(bytes).trim();
+ }
  function linksMap(html){
    const d=HikariDOM.parse(html),links=[],nav=d.find('.anime_slug'),anchors=nav?.findAll('a')||[];
    const prev=anchors.find(a=>/anterior/i.test(a.text));
@@ -37,15 +48,13 @@
      const text=script.outerHTML||'';
      const match=text.match(/(?:var|let|const)?\s*servers\s*=\s*(\[[\s\S]*?\]);/);
      if(match){
-       try{
-         for(const s of JSON.parse(match[1])){
-           const remote=s.remote?b64(s.remote):'';
-           if(remote){
-             const server=[langMap[s.lang||''],s.server||''].filter(Boolean).join(' ').trim();
-             links.push({server,title:server,code:remote,url:remote,...common});
-           }
+       for(const s of JSON.parse(match[1])){
+         const remote=s.remote?b64(s.remote):'';
+         if(remote){
+           const server=[langMap[s.lang||''],s.server||''].filter(Boolean).join(' ').trim();
+           links.push({server,title:server,code:remote,url:remote,...common});
          }
-       }catch(_){}
+       }
      }
      const regex=/video\[\d+\]\s*=\s*'(.*?)';/g;
      let m;
