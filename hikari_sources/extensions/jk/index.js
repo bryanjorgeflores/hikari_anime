@@ -10,7 +10,7 @@
  function recentMap(html,base){const d=HikariDOM.parse(html);const cards=d.find('.tab-content')?.findAll('.card')||[];return [...d.findAll('a.bloqq'),...cards].map(e=>{const a=e.attr('href')?e:e.find('a'),href=a?.attr('href')||'',num=href.match(/\/(\d+)\/?$/)?.[1]??'';return {anime:e.find('h5')?.text?.trim()??'',episode:num,id:href,idOffNumber:href.replace(/\/\d+\/?$/,'/'),imagePreview:e.find('img')?.attr('src')??'',date:e.find('span')?.text?.trim()??'',sourceName:'animeJk',url:href};}).filter(x=>x.episode);}
  function episodeNumberFromUrl(href){return (href||'').match(/\/(\d+)\/?$/)?.[1]??null;}
  function firstNumber(html){const d=HikariDOM.parse(html);const last=d.find('#uep')?.attr('href');return Number.parseInt((last||'').match(/\/(\d+)\/?$/)?.[1]||'0',10)||0;}
- function detailsMap(html,animeId,baseUrl,url){const d=HikariDOM.parse(html),titleNode=d.find('.anime-title')||d.find('.anime__details__title')||d.find('.anime_info');const title=clean(titleNode?.find('h3')?.text||titleNode?.text)||'Título desconocido';const pic=d.find('.anime__details__pic')||d.find('.anime_pic');const poster=pic?.attr('data-setbg')||pic?.attr('src')||pic?.find('img')?.attr('src')||null;const sinopsis=d.find('.sinopsis')||d.find('[rel="sinopsis"]')||titleNode?.find('.scroll');const genres=d.find('.card-bod')?.findAll('li').filter(x=>/generos/i.test(x.text)).flatMap(x=>x.findAll('a').map(a=>a.text.trim())).filter(Boolean);const animeBase=hrefAnime(url||animeId,baseUrl)||hrefAnime(animeId,baseUrl)||baseUrl.replace(/\/+$/,'');const total=firstNumber(html);const episodes=[];for(let n=1;n<=total;n++){const ep=String(n),episodeUrl=`${animeBase}/${ep}/`;episodes.push({anime:title,episode:ep,id:episodeUrl,idOffNumber:animeId,imagePreview:poster,sourceName:'animeJk',url:episodeUrl});}
+ function detailsMap(html,animeId,baseUrl,url,episodeTotal){const d=HikariDOM.parse(html),titleNode=d.find('.anime-title')||d.find('.anime__details__title')||d.find('.anime_info');const title=clean(titleNode?.find('h3')?.text||titleNode?.text)||'Título desconocido';const pic=d.find('.anime__details__pic')||d.find('.anime_pic');const poster=pic?.attr('data-setbg')||pic?.attr('src')||pic?.find('img')?.attr('src')||null;const sinopsis=d.find('.sinopsis')||d.find('[rel="sinopsis"]')||titleNode?.find('.scroll');const genres=d.find('.card-bod')?.findAll('li').filter(x=>/generos/i.test(x.text)).flatMap(x=>x.findAll('a').map(a=>a.text.trim())).filter(Boolean);const animeBase=hrefAnime(url||animeId,baseUrl)||hrefAnime(animeId,baseUrl)||baseUrl.replace(/\/+$/,'');const total=episodeTotal??firstNumber(html);const episodes=[];for(let n=1;n<=total;n++){const ep=String(n),episodeUrl=`${animeBase}/${ep}/`;episodes.push({anime:title,episode:ep,id:episodeUrl,idOffNumber:animeId,imagePreview:poster,sourceName:'animeJk',url:episodeUrl});}
  const groups=[];if(total>0){const pages=Math.ceil(total/16);for(let i=0;i<pages;i++){const start=i*16+1,end=Math.min(start+15,total);groups.push(`${start} - ${end}`);} } return {id:animeId,title,poster,banner:poster,synopsis:clean(sinopsis?.text)||'Sinopsis no disponible',rating:'0',debut:d.find('.enemision')?.text||'',type:'',airing:false,nextEpisode:null,relatedAnime:[],likes:d.find('.anime__details__btn .vot')?.text||'0',followers:'1700',genres,episodes,groupedEpisodes:groups,sourceName:'animeJk'};}
  async function detailsWithEpisodes(id,baseUrl,url){
    let html,nativePage=false;
@@ -28,25 +28,11 @@
    if(!/^\d+$/.test(anime||'')||!token) throw new Error('JKAnime episode data or CSRF token is missing');
    const origin=url.match(/^https:\/\/[^/]+/i)?.[0];
    if(!origin) throw new Error('JKAnime episode requests require HTTPS');
-   const all=[];
-   let lastPage=1,total=null;
-   for(let page=1;page<=lastPage;page++){
-     const response=JSON.parse(await globalThis.HikariNative.postEpisodes(`${origin}/ajax/episodes/${anime}/${page}`,url,token));
-     if(!Array.isArray(response.data)||!Number.isSafeInteger(response.last_page)||response.last_page<1||response.last_page>1000||!Number.isSafeInteger(response.total)||response.total<0||response.current_page!==page||(total!==null&&(total!==response.total||lastPage!==response.last_page))) throw new Error('Invalid JKAnime episode response');
-     lastPage=response.last_page;total=response.total;
-     for(const ep of response.data){
-       const number=Number(ep.number);
-       if(!Number.isSafeInteger(number)||number<1) throw new Error('Invalid JKAnime episode number');
-       const episode=String(number),episodeUrl=`${hrefAnime(url,baseUrl)}/${episode}/`;
-       all.push({anime:details.title,episode,id:episodeUrl,idOffNumber:id,imagePreview:details.poster,sourceName:'animeJk',url:episodeUrl});
-     }
-   }
-   if(all.length!==total||new Set(all.map(ep=>ep.episode)).size!==all.length) throw new Error('Incomplete JKAnime episode response');
-   all.sort((a,b)=>Number(a.episode)-Number(b.episode));
-   details.episodes=all;
-   details.groupedEpisodes=[];
-   for(let i=0;i<all.length;i+=16) details.groupedEpisodes.push(`${all[i].episode} - ${all[Math.min(i+15,all.length-1)].episode}`);
-   return details;
+   const response=JSON.parse(await globalThis.HikariNative.postEpisodes(`${origin}/ajax/episodes/${anime}/1`,url,token));
+   if(!Array.isArray(response.data)||response.current_page!==1||response.per_page!==16||!Number.isSafeInteger(response.total)||response.total<0||response.total>16000||response.last_page!==Math.max(1,Math.ceil(response.total/16))||response.data.length!==Math.min(response.total,16)) throw new Error('Invalid JKAnime episode response');
+   const numbers=response.data.map(ep=>Number(ep?.number));
+   if(numbers.some(n=>!Number.isSafeInteger(n)||n<1||n>numbers.length)||new Set(numbers).size!==numbers.length) throw new Error('Invalid JKAnime episode numbers');
+   return detailsMap(html,id,baseUrl,url,response.total);
  }
  function b64(value){
    const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';

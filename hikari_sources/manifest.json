@@ -8,13 +8,13 @@
   },
   "sources": {
     "jk": {
-      "version": 4,
+      "version": 5,
       "enabled": true,
       "minEngineVersion": 1,
       "files": {
         "index.js": {
           "url": "extensions/jk/index.js",
-          "sha256": "f07bd089a93a5007d698977e38098a4c96feaabe4d670f34c9941933d350fc40"
+          "sha256": "9c871ab488b5ed11ca51f8e2c3de69ccdb6f475cb2c8c79fb6a955d26d35a7c1"
         }
       }
     },
