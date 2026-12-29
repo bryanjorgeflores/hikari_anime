@@ -12,6 +12,42 @@
  function firstNumber(html){const d=HikariDOM.parse(html);const last=d.find('#uep')?.attr('href');return Number.parseInt((last||'').match(/\/(\d+)\/?$/)?.[1]||'0',10)||0;}
  function detailsMap(html,animeId,baseUrl,url){const d=HikariDOM.parse(html),titleNode=d.find('.anime-title')||d.find('.anime__details__title')||d.find('.anime_info');const title=clean(titleNode?.find('h3')?.text||titleNode?.text)||'Título desconocido';const pic=d.find('.anime__details__pic')||d.find('.anime_pic');const poster=pic?.attr('data-setbg')||pic?.attr('src')||pic?.find('img')?.attr('src')||null;const sinopsis=d.find('.sinopsis')||d.find('[rel="sinopsis"]')||titleNode?.find('.scroll');const genres=d.find('.card-bod')?.findAll('li').filter(x=>/generos/i.test(x.text)).flatMap(x=>x.findAll('a').map(a=>a.text.trim())).filter(Boolean);const animeBase=hrefAnime(url||animeId,baseUrl)||hrefAnime(animeId,baseUrl)||baseUrl.replace(/\/+$/,'');const total=firstNumber(html);const episodes=[];for(let n=1;n<=total;n++){const ep=String(n),episodeUrl=`${animeBase}/${ep}/`;episodes.push({anime:title,episode:ep,id:episodeUrl,idOffNumber:animeId,imagePreview:poster,sourceName:'animeJk',url:episodeUrl});}
  const groups=[];if(total>0){const pages=Math.ceil(total/16);for(let i=0;i<pages;i++){const start=i*16+1,end=Math.min(start+15,total);groups.push(`${start} - ${end}`);} } return {id:animeId,title,poster,banner:poster,synopsis:clean(sinopsis?.text)||'Sinopsis no disponible',rating:'0',debut:d.find('.enemision')?.text||'',type:'',airing:false,nextEpisode:null,relatedAnime:[],likes:d.find('.anime__details__btn .vot')?.text||'0',followers:'1700',genres,episodes,groupedEpisodes:groups,sourceName:'animeJk'};}
+ async function detailsWithEpisodes(id,baseUrl,url){
+   let html,nativePage=false;
+   try { html=await get(url,baseUrl); }
+   catch(error) {
+     if(typeof globalThis.HikariNative?.getEpisodePage!=='function') throw error;
+     html=await globalThis.HikariNative.getEpisodePage(url);nativePage=true;
+   }
+   let details=detailsMap(html,id,baseUrl,url);
+   if(details.episodes.length||typeof globalThis.HikariNative?.postEpisodes!=='function'||typeof globalThis.HikariNative?.getEpisodePage!=='function') return details;
+   if(!nativePage) html=await globalThis.HikariNative.getEpisodePage(url);
+   details=detailsMap(html,id,baseUrl,url);
+   if(details.episodes.length) return details;
+   const doc=HikariDOM.parse(html),anime=doc.find('[data-anime]')?.attr('data-anime'),token=doc.find('meta[name="csrf-token"]')?.attr('content');
+   if(!/^\d+$/.test(anime||'')||!token) throw new Error('JKAnime episode data or CSRF token is missing');
+   const origin=url.match(/^https:\/\/[^/]+/i)?.[0];
+   if(!origin) throw new Error('JKAnime episode requests require HTTPS');
+   const all=[];
+   let lastPage=1,total=null;
+   for(let page=1;page<=lastPage;page++){
+     const response=JSON.parse(await globalThis.HikariNative.postEpisodes(`${origin}/ajax/episodes/${anime}/${page}`,url,token));
+     if(!Array.isArray(response.data)||!Number.isSafeInteger(response.last_page)||response.last_page<1||response.last_page>1000||!Number.isSafeInteger(response.total)||response.total<0||response.current_page!==page||(total!==null&&(total!==response.total||lastPage!==response.last_page))) throw new Error('Invalid JKAnime episode response');
+     lastPage=response.last_page;total=response.total;
+     for(const ep of response.data){
+       const number=Number(ep.number);
+       if(!Number.isSafeInteger(number)||number<1) throw new Error('Invalid JKAnime episode number');
+       const episode=String(number),episodeUrl=`${hrefAnime(url,baseUrl)}/${episode}/`;
+       all.push({anime:details.title,episode,id:episodeUrl,idOffNumber:id,imagePreview:details.poster,sourceName:'animeJk',url:episodeUrl});
+     }
+   }
+   if(all.length!==total||new Set(all.map(ep=>ep.episode)).size!==all.length) throw new Error('Incomplete JKAnime episode response');
+   all.sort((a,b)=>Number(a.episode)-Number(b.episode));
+   details.episodes=all;
+   details.groupedEpisodes=[];
+   for(let i=0;i<all.length;i+=16) details.groupedEpisodes.push(`${all[i].episode} - ${all[Math.min(i+15,all.length-1)].episode}`);
+   return details;
+ }
  function b64(value){
    const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
    const input=value.replace(/\s/g,'').replace(/-/g,'+').replace(/_/g,'/');
@@ -66,7 +102,7 @@
    return links;
  }
  g.HikariSources=g.HikariSources||{};
- g.HikariSources.jk={id:'animeJk',name:'Anime Jk',async search(q,page=1,baseUrl){return searchMap(await get(`${baseUrl}/buscar/${encodeURIComponent(q)}?p=${page}`,baseUrl),baseUrl);},async recent(baseUrl){return recentMap(await get(baseUrl,baseUrl),baseUrl);},async explore(baseUrl,path='directorio'){return exploreMap(await get(abs(baseUrl,path),baseUrl),baseUrl);},async details(id,baseUrl,url){const value=url||id;const u=abs(baseUrl,/^https?:\/\//i.test(value)||value.startsWith('/')?value:`/${value}`);return detailsMap(await get(u,baseUrl),id,baseUrl,u);},async servers(episodeUrl,baseUrl){const u=/^https?:\/\//i.test(episodeUrl)||episodeUrl.startsWith('/')?episodeUrl:`/${episodeUrl}`;return linksMap(await get(abs(baseUrl,u),baseUrl));},async calendar(baseUrl){return [];},
+ g.HikariSources.jk={id:'animeJk',name:'Anime Jk',async search(q,page=1,baseUrl){return searchMap(await get(`${baseUrl}/buscar/${encodeURIComponent(q)}?p=${page}`,baseUrl),baseUrl);},async recent(baseUrl){return recentMap(await get(baseUrl,baseUrl),baseUrl);},async explore(baseUrl,path='directorio'){return exploreMap(await get(abs(baseUrl,path),baseUrl),baseUrl);},async details(id,baseUrl,url){const value=url||id;const u=abs(baseUrl,/^https?:\/\//i.test(value)||value.startsWith('/')?value:`/${value}`);return detailsWithEpisodes(id,baseUrl,u);},async servers(episodeUrl,baseUrl){const u=/^https?:\/\//i.test(episodeUrl)||episodeUrl.startsWith('/')?episodeUrl:`/${episodeUrl}`;return linksMap(await get(abs(baseUrl,u),baseUrl));},async calendar(baseUrl){return [];},
  mapRecentFromHtml(html,baseUrl){return recentMap(html,baseUrl);},
  mapSearchFromHtml(html,baseUrl){return searchMap(html,baseUrl);},
  mapExploreFromHtml(html,baseUrl){return exploreMap(html,baseUrl);},
